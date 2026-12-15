@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #120E0C;
+  --color-umber: #1E1714;
+  --color-ivory: #F6F1E9;
+  --color-travertine: #E7DEC8;
+  --color-gold: #C6A46C;
+  --color-olive: #4E5845;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #120E0C;
+    color: #F6F1E9;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #120E0C;
+    color: #F6F1E9;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Hide native cursor on desktop when custom cursor is active */
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button,
+    body.custom-cursor-active [role="button"] {
+      cursor: none !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.micro-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #120E0C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 164, 108, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 164, 108, 0.65);
+}
+
+/* Architectural hairline divider */
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 164, 108, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle paper/stone grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(246, 241, 233, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Date picker dark mode tuning */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(0.3) saturate(2) hue-rotate(5deg);
+  cursor: pointer;
+}

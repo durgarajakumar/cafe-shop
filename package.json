@@ -1,0 +1,9 @@
+{
+  "name": "aurelle-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix cafe-shop run dev",
+    "build": "npm --prefix cafe-shop run build",
+    "preview": "npm --prefix cafe-shop run preview"
+  }
+}
